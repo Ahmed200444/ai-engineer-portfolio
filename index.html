@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected software and learning projects by Ahmed Alkadi, a Computer Engineering student in Dubai.">
+  <title>Ahmed Alkadi | Software Projects</title>
+  <style>
+    :root{color-scheme:dark;--base:#10151c;--panel:#1b2532;--text:#f2f6fc;--muted:#bac9db;--line:#3c526b;--hi:#73edcc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--base);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+    a{color:var(--hi);text-underline-offset:.22em}
+    a:focus-visible{outline:3px solid #ffd076;outline-offset:4px}
+    .wrap{max-width:70rem;padding-inline:clamp(1.15rem,4vw,3rem);margin-inline:auto}
+    .skip{position:absolute;left:1rem;top:1rem;transform:translateY(-250%);padding:.5rem;background:var(--panel);z-index:1}
+    .skip:focus{transform:none}
+    header{border-bottom:1px solid var(--line)}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem}
+    .brand{color:var(--text);font-weight:800;text-decoration:none}
+    .navlinks,.actions,.tags{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center}
+    .hero{padding-block:clamp(3rem,9vw,6rem)}
+    .eyebrow{color:var(--hi);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0 0 .55rem}
+    h1,h2,h3,p{margin:0 0 1rem}
+    h1{font-size:clamp(2.75rem,7.5vw,6.25rem);line-height:1;letter-spacing:-.055em;max-width:13ch}
+    h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.03em}
+    h3{font-size:1.4rem;line-height:1.25}
+    p{max-width:70ch;color:var(--muted)}
+    .lede{font-size:clamp(1.05rem,2.5vw,1.3rem);max-width:56ch}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:.55rem;padding:.55rem .85rem;text-decoration:none;font-weight:720}
+    .primary{background:var(--hi);color:#10151c;border-color:var(--hi)}
+    .pill:hover{border-color:var(--hi);text-decoration:underline}
+    .feature,.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.1rem,3.5vw,2rem)}
+    .feature{display:grid;gap:1.35rem;border-color:#518c84;margin-block:1rem}
+    .feature>*{min-width:0}
+    .metrics{margin:0;display:grid;gap:.7rem;align-content:center}
+    .metrics div{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:.65rem;padding:.5rem .8rem;background:var(--base);border-radius:.5rem}
+    dt{grid-column:2;grid-row:1;color:var(--muted)}
+    dd{grid-column:1;grid-row:1;margin:0;color:var(--hi);font-size:1.5rem;font-weight:800}
+    .grid{display:grid;gap:1rem;margin-block:1rem 2.5rem}
+    .tags{list-style:none;padding:0;margin:0 0 1.25rem;font-size:.86rem;color:var(--muted)}
+    .tags li{border:1px solid var(--line);border-radius:1rem;padding:.12rem .6rem}
+    footer{border-top:1px solid var(--line);padding-block:1.5rem;margin-top:2.5rem}
+    footer p{margin-bottom:0}
+    @media(min-width:47rem){.feature{grid-template-columns:1.65fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="#">Ahmed Alkadi</a>
+    <div class="navlinks"><a href="#projects">Projects</a><a href="https://github.com/Ahmed200444">GitHub profile</a></div>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="eyebrow">Computer Engineering · Dubai</p>
+      <h1 id="intro-title">Tools for learning by doing</h1>
+      <p class="lede">I’m Ahmed Alkadi. I build browser-based software that helps people write, run, and test code as they learn.</p>
+      <a class="pill primary" href="#projects">Explore the projects</a>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <article class="feature" aria-labelledby="fde-title">
+        <div>
+          <p class="eyebrow">Featured · Live demo</p>
+          <h3 id="fde-title">Forward Deployed Engineer Study</h3>
+          <p>Run Python and JavaScript exercises in your browser. The customer-pilot capstone takes you from an API response through data validation, redaction, and a rollout decision.</p>
+          <ul class="tags" aria-label="Project technologies"><li>Python</li><li>JavaScript</li><li>Pyodide</li></ul>
+          <div class="actions">
+            <a class="pill primary" href="https://ahmed-fde-study.netlify.app/">Open the FDE Study demo</a>
+            <a href="https://github.com/Ahmed200444/forward-deployed-engineer-study">View FDE Study source</a>
+          </div>
+        </div>
+        <dl class="metrics" aria-label="Curriculum size"><div><dt>Lessons</dt><dd>161</dd></div><div><dt>Auto-graded exercises</dt><dd>234</dd></div><div><dt>Projects</dt><dd>18</dd></div></dl>
+      </article>
+      <div class="grid">
+        <article class="card">
+          <h3>CS &amp; AI Mastery</h3>
+          <p>A computer science learning platform with browser-based code workspaces, exercises, review tools, and GitHub publishing support.</p>
+          <div class="actions"><a href="https://github.com/Ahmed200444/CS-and-AI-Mastery">View CS &amp; AI Mastery source</a><a href="https://github.com/Ahmed200444/CS-and-AI-Mastery/actions">View quality checks</a></div>
+        </article>
+        <article class="card">
+          <h3>Threefold Templates</h3>
+          <p>Three front-end demos for a SaaS site, a designer portfolio, and a restaurant. They demonstrate layouts and interactions, not payment or reservation backends.</p>
+          <a href="https://threefold-templates.netlify.app/">Browse the template demos</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Ahmed Alkadi · Selected software and learning projects</p></div></footer>
+</body>
+</html>
