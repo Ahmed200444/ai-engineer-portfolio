@@ -2,7 +2,18 @@
 
 I am a Computer Engineering student based in Dubai. I build web interfaces and interactive tools, and use practical projects to develop my Python and software engineering skills. My workflow includes AI-assisted development; the links below identify the actual source and learning context.
 
-## Public project
+## Project website
+
+Open [`index.html`](./index.html) locally to preview the static portfolio. It is a single HTML file and does not require installation, a build step, a backend, or an account.
+
+## Featured project: Forward Deployed Engineer Study
+
+An in-browser study platform with 161 lessons, 234 auto-graded Python and JavaScript exercises, and 18 projects. The simulated customer pilot covers API integration, data validation, privacy checks and rollout criteria.
+
+- [Live study platform](https://ahmed-fde-study.netlify.app/)
+- [Source and setup instructions](https://github.com/Ahmed200444/forward-deployed-engineer-study)
+
+## Other public work
 
 ### CS & AI Mastery
 An interactive computer science and AI learning platform with browser-based exercises, code workspaces, review tools and GitHub publishing support.
