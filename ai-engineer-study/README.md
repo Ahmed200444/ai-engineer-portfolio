@@ -19,5 +19,12 @@ All progress is stored in your browser under one `localStorage` key, `ai-study-p
 - Skip link no longer changes the route; two open tabs no longer overwrite each other's saves; inline SVG favicon.
 - A conservative CSP meta tag (`object-src 'none'; base-uri 'self'; form-action 'none'`). A stricter policy was tested but not shipped, because the publish bridge on claude.ai could not be tested under it.
 
+## Review fixes on top of 27.5
+- Docker lesson and exercise: the project is installed after its code is copied, so the image builds.
+- Page addresses such as `#/toString` show the "not found" notice instead of a script error.
+- A restored backup can no longer put non-numbers or unsafe text where numbers and notes are shown.
+- Quiz answers appear in mixed order, and Backup says when you last saved one and reminds you.
+- When another tab saves, code and notes you had typed are kept so you can copy them back.
+
 ## Notes
 - `GH_OWNER` and a Claude Code Remote trigger id are set near the top of the script for the "Publish to GitHub" feature. They are identifiers, not credentials.
