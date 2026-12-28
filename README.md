@@ -4,7 +4,7 @@ I am a Computer Engineering student based in Dubai. I build web interfaces and i
 
 ## Project website
 
-Open [`index.html`](./index.html) locally to preview the static portfolio. It is a single HTML file and does not require installation, a build step, a backend, or an account.
+Open [`index.html`](./index.html) locally to preview the static portfolio. It is one HTML file with its pictures and font in `assets/portfolio/`, and does not require installation, a build step, a backend, or an account.
 
 ## Featured project: Forward Deployed Engineer Study
 

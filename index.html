@@ -4,88 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected software and learning projects by Ahmed Alkadi, a Computer Engineering student in Dubai.">
+  <meta name="theme-color" content="#182b4e">
   <title>Ahmed Alkadi | Software Projects</title>
+  <link rel="preload" href="assets/portfolio/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root{color-scheme:dark;--base:#10151c;--panel:#1b2532;--text:#f2f6fc;--muted:#bac9db;--line:#3c526b;--hi:#73edcc}
+    @font-face{font-family:"Familjen Grotesk";src:url("assets/portfolio/familjen-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap}
+    :root{color-scheme:dark;--top:#182b4e;--ink:#f2f5fb;--soft:#b9c5da;--page:#101d36;--shade:#0c172b;--line:#f2f5fb29;--ease:cubic-bezier(.2,.7,.2,1)}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--base);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
-    a{color:var(--hi);text-underline-offset:.22em}
-    a:focus-visible{outline:3px solid #ffd076;outline-offset:4px}
-    .wrap{max-width:70rem;padding-inline:clamp(1.15rem,4vw,3rem);margin-inline:auto}
-    .skip{position:absolute;left:1rem;top:1rem;transform:translateY(-250%);padding:.5rem;background:var(--panel);z-index:1}
+    html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+    body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+    ul{list-style:none}
+    img{display:block;width:100%;height:auto}
+    a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+    h1,h2,h3{font-weight:600;text-wrap:balance}
+    p{text-wrap:pretty}
+    .wrap{max-width:82rem;padding-inline:clamp(1.25rem,4vw,3rem);margin-inline:auto}
+    .skip{position:absolute;left:1rem;top:1rem;transform:translateY(-250%);padding:.75rem 1rem;background:var(--ink);color:var(--page);z-index:2}
     .skip:focus{transform:none}
-    header{border-bottom:1px solid var(--line)}
-    nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem}
-    .brand{color:var(--text);font-weight:800;text-decoration:none}
-    .navlinks,.actions,.tags{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center}
-    .hero{padding-block:clamp(3rem,9vw,6rem)}
-    .eyebrow{color:var(--hi);font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0 0 .55rem}
-    h1,h2,h3,p{margin:0 0 1rem}
-    h1{font-size:clamp(2.75rem,7.5vw,6.25rem);line-height:1;letter-spacing:-.055em;max-width:13ch}
-    h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.03em}
-    h3{font-size:1.4rem;line-height:1.25}
-    p{max-width:70ch;color:var(--muted)}
-    .lede{font-size:clamp(1.05rem,2.5vw,1.3rem);max-width:56ch}
-    .pill{display:inline-block;border:1px solid var(--line);border-radius:.55rem;padding:.55rem .85rem;text-decoration:none;font-weight:720}
-    .primary{background:var(--hi);color:#10151c;border-color:var(--hi)}
-    .pill:hover{border-color:var(--hi);text-decoration:underline}
-    .feature,.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.1rem,3.5vw,2rem)}
-    .feature{display:grid;gap:1.35rem;border-color:#518c84;margin-block:1rem}
-    .feature>*{min-width:0}
-    .metrics{margin:0;display:grid;gap:.7rem;align-content:center}
-    .metrics div{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:.65rem;padding:.5rem .8rem;background:var(--base);border-radius:.5rem}
-    dt{grid-column:2;grid-row:1;color:var(--muted)}
-    dd{grid-column:1;grid-row:1;margin:0;color:var(--hi);font-size:1.5rem;font-weight:800}
-    .grid{display:grid;gap:1rem;margin-block:1rem 2.5rem}
-    .tags{list-style:none;padding:0;margin:0 0 1.25rem;font-size:.86rem;color:var(--muted)}
-    .tags li{border:1px solid var(--line);border-radius:1rem;padding:.12rem .6rem}
-    footer{border-top:1px solid var(--line);padding-block:1.5rem;margin-top:2.5rem}
-    footer p{margin-bottom:0}
-    @media(min-width:47rem){.feature{grid-template-columns:1.65fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    .top{background:var(--top);overflow:hidden}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5rem;padding-block:1rem}
+    nav a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .brand{font-weight:600;font-size:1.125rem}
+    .navlinks{display:flex;gap:1.5rem}
+
+    .hero{display:grid;gap:2rem;padding-block:clamp(1.5rem,4vw,3.5rem) 0}
+    .hero h1{font-size:clamp(2.25rem,4.4vw,3.75rem);line-height:1.05;letter-spacing:-.025em;max-width:15ch}
+    .lede{margin-top:1.25rem;font-size:1.1875rem;line-height:1.5;max-width:36ch}
+    .index{margin-top:2rem;border-top:1px solid #f2f5fb40}
+    .index a{display:flex;align-items:center;min-height:3.25rem;border-bottom:1px solid #f2f5fb40;font-size:1.3125rem;font-weight:500;line-height:1.2;text-decoration:none;transition:padding-left .18s var(--ease),background-color .18s var(--ease)}
+    .index a:hover,.index a:focus-visible{background:var(--ink);color:var(--page);padding-left:1rem}
+    .stage{display:grid;align-self:end;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #f2f5fb33,0 24px 56px -16px #050b1899}
+    .stage img{grid-area:1/1;opacity:0;transition:opacity .22s var(--ease)}
+    .stage img:first-child{opacity:1}
+    .hero:has(.index li:nth-child(2) a:is(:hover,:focus-visible)) .stage img:nth-child(2),
+    .hero:has(.index li:nth-child(3) a:is(:hover,:focus-visible)) .stage img:nth-child(3),
+    .hero:has(.index li:nth-child(4) a:is(:hover,:focus-visible)) .stage img:nth-child(4),
+    .hero:has(.index li:nth-child(5) a:is(:hover,:focus-visible)) .stage img:nth-child(5){opacity:1}
+
+    .projects{padding-block:clamp(3.5rem,7vw,6rem)}
+    .projects>h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em}
+    .project{display:grid;gap:1.5rem;padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line)}
+    .project:last-child{border-bottom:0;padding-bottom:0}
+    .shot{display:block;border-radius:12px;overflow:hidden;background:var(--shade);box-shadow:0 0 0 1px var(--line);transition:box-shadow .18s var(--ease)}
+    .shot:hover{box-shadow:0 0 0 3px #8fb4f5}
+    .project h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.015em}
+    .project p{margin-top:.75rem;color:var(--soft);max-width:58ch}
+    .facts{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.5rem}
+    .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+    dt{font-size:.9375rem;line-height:1.3;color:var(--soft)}
+    dd{font-size:1.75rem;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+    .project .stack{font-size:.9375rem}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.5rem}
+    .actions a{display:inline-flex;align-items:center;min-height:2.75rem}
+    .actions .open{padding-inline:1.125rem;border-radius:8px;background:var(--ink);color:var(--page);font-weight:500;text-decoration:none;transition:background-color .18s var(--ease)}
+    .actions .open:hover{background:#d3def2}
+
+    footer{background:var(--shade);padding-block:1.75rem}
+    footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem}
+    footer a{display:inline-flex;align-items:center;min-height:2.75rem}
+
+    @media(min-width:60rem){
+      .hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(2.5rem,5vw,5rem)}
+      .hero>div:first-child{padding-bottom:3.5rem}
+      .stage{margin-right:calc(-1*clamp(3rem,9vw,9rem))}
+      .project{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
+      .project.lead{grid-template-columns:1fr;gap:2.5rem}
+      .lead .about{display:grid;grid-template-columns:7fr 5fr;gap:0 clamp(2.5rem,5vw,5rem);align-items:start}
+      .lead .facts{margin-top:0;justify-content:space-between}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <header><nav class="wrap" aria-label="Main">
-    <a class="brand" href="#">Ahmed Alkadi</a>
-    <div class="navlinks"><a href="#projects">Projects</a><a href="https://github.com/Ahmed200444">GitHub profile</a></div>
-  </nav></header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="intro-title">
-      <p class="eyebrow">Computer Engineering · Dubai</p>
-      <h1 id="intro-title">Tools for learning by doing</h1>
-      <p class="lede">I’m Ahmed Alkadi. I build browser-based software that helps people write, run, and test code as they learn.</p>
-      <a class="pill primary" href="#projects">Explore the projects</a>
-    </section>
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
-      <article class="feature" aria-labelledby="fde-title">
-        <div>
-          <p class="eyebrow">Featured · Live demo</p>
-          <h3 id="fde-title">Forward Deployed Engineer Study</h3>
-          <p>Run Python and JavaScript exercises in your browser. The customer-pilot capstone takes you from an API response through data validation, redaction, and a rollout decision.</p>
-          <ul class="tags" aria-label="Project technologies"><li>Python</li><li>JavaScript</li><li>Pyodide</li></ul>
-          <div class="actions">
-            <a class="pill primary" href="https://ahmed-fde-study.netlify.app/">Open the FDE Study demo</a>
-            <a href="https://github.com/Ahmed200444/forward-deployed-engineer-study">View FDE Study source</a>
-          </div>
-        </div>
-        <dl class="metrics" aria-label="Curriculum size"><div><dt>Lessons</dt><dd>161</dd></div><div><dt>Auto-graded exercises</dt><dd>234</dd></div><div><dt>Projects</dt><dd>18</dd></div></dl>
-      </article>
-      <div class="grid">
-        <article class="card">
-          <h3>CS &amp; AI Mastery</h3>
-          <p>A computer science learning platform with browser-based code workspaces, exercises, review tools, and GitHub publishing support.</p>
-          <div class="actions"><a href="https://github.com/Ahmed200444/CS-and-AI-Mastery">View CS &amp; AI Mastery source</a><a href="https://github.com/Ahmed200444/CS-and-AI-Mastery/actions">View quality checks</a></div>
-        </article>
-        <article class="card">
-          <h3>Threefold Templates</h3>
-          <p>Three front-end demos for a SaaS site, a designer portfolio, and a restaurant. They demonstrate layouts and interactions, not payment or reservation backends.</p>
-          <a href="https://threefold-templates.netlify.app/">Browse the template demos</a>
-        </article>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#">Ahmed Alkadi</a>
+      <div class="navlinks"><a href="#projects">Projects</a><a href="https://github.com/Ahmed200444">GitHub profile</a></div>
+    </nav>
+    <section class="hero wrap" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">I build websites that teach people to code</h1>
+        <p class="lede">I’m Ahmed Alkadi, a Computer Engineering student in Dubai. My sites let people write, run and test code as they learn.</p>
+        <ul class="index" aria-label="Projects">
+          <li><a href="#fde">Forward Deployed Engineer Study</a></li>
+          <li><a href="#csai">CS &amp; AI Mastery</a></li>
+          <li><a href="#aie">AI Engineer Study</a></li>
+          <li><a href="#codelaunch">CodeLaunch</a></li>
+          <li><a href="#threefold">Threefold Templates</a></li>
+        </ul>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <img src="assets/portfolio/fde-1440.webp" width="1440" height="840" alt="" fetchpriority="high">
+        <img src="assets/portfolio/csai-1440.webp" width="1440" height="840" alt="">
+        <img src="assets/portfolio/aie-1440.webp" width="1440" height="840" alt="">
+        <img src="assets/portfolio/codelaunch-1440.webp" width="1440" height="840" alt="">
+        <img src="assets/portfolio/threefold-1440.webp" width="1440" height="840" alt="">
       </div>
     </section>
+  </header>
+  <main id="main" class="wrap">
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+
+      <article id="fde" class="project lead" aria-labelledby="fde-title">
+        <a class="shot" href="https://ahmed-fde-study.netlify.app/" tabindex="-1" aria-hidden="true"><img src="assets/portfolio/fde-capstone-1440.webp" srcset="assets/portfolio/fde-capstone-800.webp 800w,assets/portfolio/fde-capstone-1440.webp 1440w" sizes="92vw" width="1440" height="840" alt="" loading="lazy"></a>
+        <div class="about">
+          <div>
+            <h3 id="fde-title">Forward Deployed Engineer Study</h3>
+            <p>Run Python and JavaScript exercises in your browser. The customer-pilot capstone takes you from an API response through data validation, redaction, and a rollout decision.</p>
+            <p class="stack">Built with Python, JavaScript and Pyodide</p>
+            <div class="actions">
+              <a class="open" href="https://ahmed-fde-study.netlify.app/">Open FDE Study</a>
+              <a href="https://github.com/Ahmed200444/forward-deployed-engineer-study">View FDE Study source</a>
+            </div>
+          </div>
+          <dl class="facts" aria-label="Curriculum size"><div><dt>Lessons</dt><dd>161</dd></div><div><dt>Auto-graded exercises</dt><dd>234</dd></div><div><dt>Projects in the browser</dt><dd>18</dd></div></dl>
+        </div>
+      </article>
+
+      <article id="csai" class="project" aria-labelledby="csai-title">
+        <a class="shot" href="https://cs-ai-mastery.netlify.app/" tabindex="-1" aria-hidden="true"><img src="assets/portfolio/csai-1440.webp" srcset="assets/portfolio/csai-800.webp 800w,assets/portfolio/csai-1440.webp 1440w" sizes="(min-width:60rem) 55vw,92vw" width="1440" height="840" alt="" loading="lazy"></a>
+        <div>
+          <h3 id="csai-title">CS &amp; AI Mastery</h3>
+          <p>A computer science learning platform with browser-based code workspaces, exercises, review tools, and GitHub publishing support.</p>
+          <div class="actions">
+            <a class="open" href="https://cs-ai-mastery.netlify.app/">Open CS &amp; AI Mastery</a>
+            <a href="https://github.com/Ahmed200444/CS-and-AI-Mastery">View CS &amp; AI Mastery source</a>
+            <a href="https://github.com/Ahmed200444/CS-and-AI-Mastery/actions">View quality checks</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="aie" class="project" aria-labelledby="aie-title">
+        <a class="shot" href="https://ahmed-ai-engineer-study.netlify.app/" tabindex="-1" aria-hidden="true"><img src="assets/portfolio/aie-1440.webp" srcset="assets/portfolio/aie-800.webp 800w,assets/portfolio/aie-1440.webp 1440w" sizes="(min-width:60rem) 55vw,92vw" width="1440" height="840" alt="" loading="lazy"></a>
+        <div>
+          <h3 id="aie-title">AI Engineer Study</h3>
+          <p>Eleven phases, from Python foundations to production AI and job hunting. Lessons, quizzes and exercises run in the page, and progress is saved in the browser.</p>
+          <div class="actions">
+            <a class="open" href="https://ahmed-ai-engineer-study.netlify.app/">Open AI Engineer Study</a>
+            <a href="https://github.com/Ahmed200444/ai-engineer-portfolio/tree/main/ai-engineer-study">View AI Engineer Study source</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="codelaunch" class="project" aria-labelledby="codelaunch-title">
+        <a class="shot" href="https://ahmed-codelaunch.netlify.app/" tabindex="-1" aria-hidden="true"><img src="assets/portfolio/codelaunch-1440.webp" srcset="assets/portfolio/codelaunch-800.webp 800w,assets/portfolio/codelaunch-1440.webp 1440w" sizes="(min-width:60rem) 55vw,92vw" width="1440" height="840" alt="" loading="lazy"></a>
+        <div>
+          <h3 id="codelaunch-title">CodeLaunch</h3>
+          <p>Free cheat sheets, trackers and short guides for students, from a first Python script to a first internship application.</p>
+          <div class="actions"><a class="open" href="https://ahmed-codelaunch.netlify.app/">Open CodeLaunch</a></div>
+        </div>
+      </article>
+
+      <article id="threefold" class="project" aria-labelledby="threefold-title">
+        <a class="shot" href="https://threefold-templates.netlify.app/" tabindex="-1" aria-hidden="true"><img src="assets/portfolio/threefold-1440.webp" srcset="assets/portfolio/threefold-800.webp 800w,assets/portfolio/threefold-1440.webp 1440w" sizes="(min-width:60rem) 55vw,92vw" width="1440" height="840" alt="" loading="lazy"></a>
+        <div>
+          <h3 id="threefold-title">Threefold Templates</h3>
+          <p>Three front-end demos for a SaaS site, a designer portfolio, and a restaurant. They demonstrate layouts and interactions, not payment or reservation backends.</p>
+          <div class="actions"><a class="open" href="https://threefold-templates.netlify.app/">Browse the template demos</a></div>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><div class="wrap"><p>Ahmed Alkadi · Selected software and learning projects</p></div></footer>
+  <footer><div class="wrap"><p>Ahmed Alkadi, selected software and learning projects</p><a href="https://github.com/Ahmed200444">GitHub profile</a></div></footer>
 </body>
 </html>
